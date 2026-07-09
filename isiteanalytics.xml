@@ -14,11 +14,6 @@
         <folder plugin="isiteanalytics">services</folder>
         <folder>src</folder>
         <filename>README.md</filename>
-        <filename>AGENTS.md</filename>
-        <filename>PLAN.md</filename>
-        <filename>package.json</filename>
-        <filename>build.mjs</filename>
-        <filename>pack.mjs</filename>
     </files>
     <media destination="plg_system_isiteanalytics" folder="media">
         <filename>joomla.asset.json</filename>

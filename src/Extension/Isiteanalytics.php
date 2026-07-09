@@ -13,6 +13,7 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\CMS\WebAsset\WebAssetManager;
 use Joomla\Event\SubscriberInterface;
 
 final class Isiteanalytics extends CMSPlugin implements SubscriberInterface
@@ -58,6 +59,7 @@ final class Isiteanalytics extends CMSPlugin implements SubscriberInterface
 
         $wa = $document->getWebAssetManager();
         $wa->getRegistry()->addExtensionRegistryFile('plg_system_isiteanalytics');
+        $this->registerVersionedVendorAssets($wa);
         $wa->useScript('plg_system_isiteanalytics.bootstrap');
         $wa->useScript('plg_system_isiteanalytics.core');
 
@@ -164,5 +166,31 @@ final class Isiteanalytics extends CMSPlugin implements SubscriberInterface
         $value = trim($value);
 
         return preg_match('/^[A-Za-z_$][A-Za-z0-9_$]*$/', $value) ? $value : 'dataLayer';
+    }
+
+    /**
+     * Re-registers vendor assets with a content-aware version for browser cache busting.
+     */
+    private function registerVersionedVendorAssets(WebAssetManager $wa): void
+    {
+        $vendors = [
+            'plg_system_isiteanalytics.vendor.gtag'   => 'vendor/gtag.js',
+            'plg_system_isiteanalytics.vendor.yandex' => 'vendor/yandex.js',
+            'plg_system_isiteanalytics.vendor.tiktok' => 'vendor/tiktok.js',
+        ];
+
+        foreach ($vendors as $assetName => $relativePath) {
+            $filePath = JPATH_ROOT . '/media/plg_system_isiteanalytics/js/' . $relativePath;
+            $version = is_file($filePath)
+                ? substr((string) hash_file('sha256', $filePath), 0, 12)
+                : '1.0.0';
+
+            $wa->registerScript(
+                $assetName,
+                'plg_system_isiteanalytics/' . $relativePath,
+                ['version' => $version],
+                ['defer' => true]
+            );
+        }
     }
 }

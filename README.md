@@ -1,17 +1,57 @@
-# plg_system_isiteanalytics
+# plg_isiteanalytics
 
-`plg_system_isiteanalytics` is a Joomla 6 system plugin that owns analytics loading and event dispatching for the site. Templates, components and modules must not call GA4, Yandex Metrica or TikTok Pixel directly; they publish DOM `CustomEvent` payloads instead.
+`pkg_isiteanalytics` устанавливает два Joomla 6 плагина:
 
-## Providers
+- `plg_system_isiteanalytics` подключает локальные assets аналитики на frontend и принимает события сайта через DOM `CustomEvent`.
+- `plg_task_isiteanalytics` добавляет задачу Joomla Scheduler `isiteanalytics.refresh_vendor_assets`, которая обновляет локальные runtime-файлы активных провайдеров.
 
-- GA4 through a local `gtag.js` asset.
-- Yandex Metrica through a local runtime asset.
-- TikTok Pixel through a local runtime asset.
+Основной installable-артефакт:
 
-The first version intentionally has no consent layer and does not inject external `<script src>` tags.
+```bash
+pnpm zip
+```
 
-For GA4 DebugView checks, enable the `GA4 DebugView` plugin option. It adds
-`debug_mode: true` to `gtag('config', ...)` and every GA4 event payload.
+После сборки устанавливается файл:
+
+```text
+build/pkg_isiteanalytics-1.0.0.zip
+```
+
+## Провайдеры
+
+- GA4 через локальный `gtag.js`.
+- Яндекс Метрика через локальный `yandex.js`.
+- TikTok Pixel через локальный `tiktok.js`.
+
+Frontend не добавляет внешние analytics `<script src>`. Интеграция других расширений с аналитикой остаётся только через `CustomEvent`.
+
+Локальные runtime-файлы на установленном сайте:
+
+```text
+media/plg_system_isiteanalytics/js/vendor/
+```
+
+Task plugin обновляет только активных провайдеров: включённый флаг провайдера плюс заполненный ID. При ошибке скачивания текущий рабочий файл не удаляется, а предыдущая версия сохраняется рядом как `.bak`. При update package текущие `vendor/*.js` и metadata сохраняются package script-ом и восстанавливаются после установки, чтобы скачанные runtime-файлы не откатывались к bundled shim-файлам.
+
+## Scheduler
+
+Package script публикует `task/isiteanalytics` и создаёт задачу `iSite Analytics: refresh vendor assets`, если такой задачи ещё нет. На первой установке package также публикует `system/isiteanalytics`; при update он не включает system plugin принудительно, чтобы не переопределять ручное решение администратора. Дефолтный интервал — раз в 12 часов.
+
+Ручной запуск всех due-задач:
+
+```bash
+php cli/joomla.php scheduler:run --all
+```
+
+Задачу также можно запустить из админки Joomla: System -> Scheduled Tasks.
+
+## Источники runtime-файлов
+
+- GA4: `https://www.googletagmanager.com/gtag/js?id=<measurementId>`
+- Яндекс Метрика: `https://mc.yandex.ru/metrika/tag.js`
+- TikTok Pixel: `https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=<pixelId>&lib=ttq`
+
+GA4 и TikTok runtime могут зависеть от ID. Upstream URL и содержимое CDN могут меняться, поэтому downloader проверяет allowlist доменов, HTTP-статус, размер, content type, базовые JS-признаки и provider-specific токены.
 
 ## Event Contract
 
@@ -70,16 +110,35 @@ document.dispatchEvent(new CustomEvent('isiteanalytics:context', {
 }))
 ```
 
-## Commands
+## Команды
 
 - `pnpm install`
 - `pnpm build`
 - `pnpm test`
 - `pnpm zip`
 
+## Проверка
+
+- Установить `build/pkg_isiteanalytics-1.0.0.zip`.
+- Проверить, что установлены `system/isiteanalytics` и `task/isiteanalytics`; task plugin должен быть опубликован, system plugin опубликован после первой установки или включён администратором вручную.
+- Включить нужных провайдеров и заполнить ID в настройках system plugin.
+- Запустить задачу `iSite Analytics: refresh vendor assets` из Scheduler UI или через CLI.
+- Проверить файлы в `media/plg_system_isiteanalytics/js/vendor/`.
+- Открыть frontend и убедиться, что analytics scripts идут только из `/media/plg_system_isiteanalytics/...`.
+- Проверить страницы: главная, категория, карточка товара, корзина, checkout, successful order, one-click/buy-now, сравнение, избранное, контакты и соцсети.
+
+## Troubleshooting
+
+- Task plugin не виден в Scheduler: проверьте, что `task/isiteanalytics` опубликован.
+- Задачи не запускаются: проверьте `com_scheduler`, `system/schedulerunner`, CLI cron или webcron.
+- Файлы не скачиваются: проверьте доступ сервера к `www.googletagmanager.com`, `mc.yandex.ru`, `analytics.tiktok.com`.
+- Провайдер пропущен: проверьте, что он включён и ID заполнен.
+- Ошибка записи: проверьте права на `media/plg_system_isiteanalytics/js/vendor/`.
+- Браузер держит старый файл: system plugin пере-регистрирует vendor assets с hash-based версией; очистите Joomla/browser cache, если старый URL уже был закеширован до обновления.
+
 ## Known Limitations
 
-- Local vendor runtimes are refreshed manually.
-- Checkout `purchase` is temporarily integrated with the legacy form flow and should later move to the real `com_ishop` checkout response with `orderId`.
-- Consent mode is intentionally absent in the first version.
-- Real GA4 DebugView, Yandex Metrica and TikTok Events Manager verification requires production/test provider IDs and dashboards.
+- Consent mode отсутствует намеренно в первой версии.
+- Checkout `purchase` временно интегрирован с legacy form flow и позже должен переехать на реальный response `com_ishop` checkout с `orderId`.
+- Реальная проверка GA4 DebugView, Яндекс Метрики и TikTok Events Manager требует production/test provider IDs и dashboards.
+- PHP unit runner в проект не добавлен; downloader и registry проверяются статически, через package tests и интеграционный запуск Scheduler на Joomla 6.

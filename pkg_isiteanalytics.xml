@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+    <name>PKG_ISITEANALYTICS</name>
+    <author>Pavel Lange</author>
+    <creationDate>2026-07-09</creationDate>
+    <copyright>(C) 2026 Pavel Lange &lt;https://ilange.ru&gt;</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>pavel@ilange.ru</authorEmail>
+    <authorUrl>https://ilange.ru/en/contact</authorUrl>
+    <packagename>isiteanalytics</packagename>
+    <packager>Pavel Lange</packager>
+    <packagerurl>https://ilange.ru</packagerurl>
+    <version>1.0.0</version>
+    <description>PKG_ISITEANALYTICS_XML_DESCRIPTION</description>
+    <scriptfile>pkg_script.php</scriptfile>
+    <blockChildUninstall>true</blockChildUninstall>
+    <files folder="constituents">
+        <file type="plugin" id="isiteanalytics" group="system">plg_system_isiteanalytics-1.0.0.zip</file>
+        <file type="plugin" id="isiteanalytics" group="task">plg_task_isiteanalytics-1.0.0.zip</file>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/pkg_isiteanalytics.ini</language>
+        <language tag="en-GB">en-GB/pkg_isiteanalytics.sys.ini</language>
+        <language tag="ru-RU">ru-RU/pkg_isiteanalytics.ini</language>
+        <language tag="ru-RU">ru-RU/pkg_isiteanalytics.sys.ini</language>
+    </languages>
+</extension>

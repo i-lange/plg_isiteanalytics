@@ -9,7 +9,7 @@
   "private": true,
   "type": "module",
   "license": "GPL-2.0-or-later",
-  "description": "System plugin for local analytics providers and CustomEvent tracking in Joomla 6.",
+  "description": "Package with Joomla 6 system and task plugins for local analytics providers and CustomEvent tracking.",
   "keywords": [
     "joomla",
     "joomla 6",
@@ -31,7 +31,7 @@
   "scripts": {
     "build": "node build.mjs",
     "build:js": "vite build --config vite.config.js.mts",
-    "test": "vitest run --environment happy-dom tests/js",
+    "test": "vitest run --environment happy-dom tests/js tests/package",
     "zip": "pnpm build && node pack.mjs"
   },
   "engines": {
