@@ -31,11 +31,21 @@ describe('extension contracts', () => {
       'plg_system_isiteanalytics.dom',
       'plg_system_isiteanalytics.ga4',
       'plg_system_isiteanalytics.yandex',
+      'plg_system_isiteanalytics.yandex.bootstrap',
       'plg_system_isiteanalytics.tiktok',
       'plg_system_isiteanalytics.vendor.gtag',
       'plg_system_isiteanalytics.vendor.yandex',
       'plg_system_isiteanalytics.vendor.tiktok',
     ]))
+    const yandexBootstrap = asset.assets.find((item) => item.name === 'plg_system_isiteanalytics.yandex.bootstrap')
+    const yandexVendor = asset.assets.find((item) => item.name === 'plg_system_isiteanalytics.vendor.yandex')
+
+    expect(yandexBootstrap).toMatchObject({
+      type: 'script',
+      uri: 'plg_system_isiteanalytics/providers/yandex-bootstrap.js',
+      dependencies: ['core'],
+    })
+    expect(yandexVendor.dependencies).toContain('plg_system_isiteanalytics.yandex.bootstrap')
     asset.assets.forEach((item) => {
       expect(item.uri, item.name).not.toMatch(/^https?:\/\//)
       expect(item.uri, item.name).toMatch(/^plg_system_isiteanalytics\//)
@@ -46,6 +56,8 @@ describe('extension contracts', () => {
     const php = read('system/src/Extension/Isiteanalytics.php')
 
     expect(php).toContain("addExtensionRegistryFile('plg_system_isiteanalytics')")
+    expect(php).toContain("'dependencies' => ['plg_system_isiteanalytics.yandex.bootstrap']")
+    expect(php).toContain('$vendor[\'dependencies\']')
     expect(php.indexOf("addExtensionRegistryFile('plg_system_isiteanalytics')"))
       .toBeLessThan(php.indexOf("useScript('plg_system_isiteanalytics.bootstrap')"))
     expect(php.indexOf("useScript('plg_system_isiteanalytics.bootstrap')"))
@@ -58,6 +70,7 @@ describe('extension contracts', () => {
       'system/media/js/core.js',
       'system/media/js/dom.js',
       'system/media/js/providers/ga4.js',
+      'system/media/js/providers/yandex-bootstrap.js',
       'system/media/js/providers/yandex.js',
       'system/media/js/providers/tiktok.js',
       'system/media/js/vendor/gtag.js',

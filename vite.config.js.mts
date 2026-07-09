@@ -12,6 +12,7 @@ const JS_ENTRY_FILES = [
   'core.js',
   'dom.js',
   'providers/ga4.js',
+  'providers/yandex-bootstrap.js',
   'providers/yandex.js',
   'providers/tiktok.js',
 ]

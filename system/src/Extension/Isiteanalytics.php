@@ -174,12 +174,22 @@ final class Isiteanalytics extends CMSPlugin implements SubscriberInterface
     private function registerVersionedVendorAssets(WebAssetManager $wa): void
     {
         $vendors = [
-            'plg_system_isiteanalytics.vendor.gtag'   => 'vendor/gtag.js',
-            'plg_system_isiteanalytics.vendor.yandex' => 'vendor/yandex.js',
-            'plg_system_isiteanalytics.vendor.tiktok' => 'vendor/tiktok.js',
+            'plg_system_isiteanalytics.vendor.gtag'   => [
+                'path'         => 'vendor/gtag.js',
+                'dependencies' => [],
+            ],
+            'plg_system_isiteanalytics.vendor.yandex' => [
+                'path'         => 'vendor/yandex.js',
+                'dependencies' => ['plg_system_isiteanalytics.yandex.bootstrap'],
+            ],
+            'plg_system_isiteanalytics.vendor.tiktok' => [
+                'path'         => 'vendor/tiktok.js',
+                'dependencies' => [],
+            ],
         ];
 
-        foreach ($vendors as $assetName => $relativePath) {
+        foreach ($vendors as $assetName => $vendor) {
+            $relativePath = $vendor['path'];
             $filePath = JPATH_ROOT . '/media/plg_system_isiteanalytics/js/' . $relativePath;
             $version = is_file($filePath)
                 ? substr((string) hash_file('sha256', $filePath), 0, 12)
@@ -189,7 +199,8 @@ final class Isiteanalytics extends CMSPlugin implements SubscriberInterface
                 $assetName,
                 'plg_system_isiteanalytics/' . $relativePath,
                 ['version' => $version],
-                ['defer' => true]
+                ['defer' => true],
+                $vendor['dependencies']
             );
         }
     }

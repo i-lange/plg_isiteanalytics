@@ -21,10 +21,22 @@
       }
     },
     {
+      "name": "plg_system_isiteanalytics.yandex.bootstrap",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/providers/yandex-bootstrap.js",
+      "version": "1.0.0",
+      "dependencies": [
+        "core"
+      ]
+    },
+    {
       "name": "plg_system_isiteanalytics.vendor.yandex",
       "type": "script",
       "uri": "plg_system_isiteanalytics/vendor/yandex.js",
       "version": "1.0.0",
+      "dependencies": [
+        "plg_system_isiteanalytics.yandex.bootstrap"
+      ],
       "attributes": {
         "defer": true
       }

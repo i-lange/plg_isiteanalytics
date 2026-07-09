@@ -54,6 +54,8 @@ await verifyZip(archives.system, [
   'src/Extension/Isiteanalytics.php',
   'media/joomla.asset.json',
   `${zipMediaJsDir}/vendor/gtag.js`,
+  `${zipMediaJsDir}/providers/yandex-bootstrap.min.js`,
+  `${zipMediaJsDir}/providers/yandex-bootstrap.min.js.gz`,
   `${zipMediaJsDir}/providers/ga4.min.js`,
   `${zipMediaJsDir}/providers/ga4.min.js.gz`,
   'language/en-GB/plg_system_isiteanalytics.ini',

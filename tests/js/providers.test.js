@@ -1,13 +1,49 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { createAnalytics } from '../../system/media/js/core.js'
 import { createGa4Provider } from '../../system/media/js/providers/ga4.js'
 import { createTikTokProvider } from '../../system/media/js/providers/tiktok.js'
 import { createYandexProvider } from '../../system/media/js/providers/yandex.js'
 
+const root = path.resolve(import.meta.dirname, '../..')
+
+function runYandexBootstrap(win) {
+  const code = fs.readFileSync(path.join(root, 'system/media/js/providers/yandex-bootstrap.js'), 'utf8')
+
+  Function('window', code)(win)
+}
+
 describe('provider mappings', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
     document.body.innerHTML = ''
+  })
+
+  test('Yandex bootstrap creates an early ym queue', () => {
+    const win = {}
+
+    runYandexBootstrap(win)
+    win.ym(123, 'init', { clickmap: true })
+
+    expect(typeof win.ym).toBe('function')
+    expect(Array.isArray(win.ym.a)).toBe(true)
+    expect(win.ym.a).toHaveLength(1)
+    expect(Array.from(win.ym.a[0])).toEqual([123, 'init', { clickmap: true }])
+    expect(typeof win.ym.l).toBe('number')
+  })
+
+  test('Yandex bootstrap leaves an existing ym implementation intact', () => {
+    const existingYm = vi.fn()
+    existingYm.a = [['existing']]
+    existingYm.l = 123
+    const win = { ym: existingYm }
+
+    runYandexBootstrap(win)
+
+    expect(win.ym).toBe(existingYm)
+    expect(win.ym.a).toEqual([['existing']])
+    expect(win.ym.l).toBe(123)
   })
 
   test('GA4 sends standard ecommerce and writes client id', () => {
