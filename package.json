@@ -1,0 +1,42 @@
+{
+  "name": "plg_isiteanalytics",
+  "version": "1.0.0",
+  "author": {
+    "name": "Pavel Lange",
+    "email": "pavel@ilange.ru",
+    "url": "https://ilange.ru"
+  },
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "description": "System plugin for local analytics providers and CustomEvent tracking in Joomla 6.",
+  "keywords": [
+    "joomla",
+    "joomla 6",
+    "joomla-plugin",
+    "analytics",
+    "ga4",
+    "yandex-metrica",
+    "tiktok-pixel"
+  ],
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "archiver": "^7.0.1",
+    "happy-dom": "^20.10.2",
+    "vite": "^8.0.0",
+    "vite-plugin-compression": "^0.5.1",
+    "vitest": "^4.1.8",
+    "yauzl": "^3.4.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:js": "vite build --config vite.config.js.mts",
+    "test": "vitest run --environment happy-dom tests/js",
+    "zip": "pnpm build && node pack.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.8.0",
+    "pnpm": ">=10.3.0"
+  }
+}

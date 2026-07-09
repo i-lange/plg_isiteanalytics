@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "plg_system_isiteanalytics",
+  "version": "1.0.0",
+  "description": "iSite Analytics assets",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "plg_system_isiteanalytics.bootstrap",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/bootstrap.js",
+      "version": "1.0.0"
+    },
+    {
+      "name": "plg_system_isiteanalytics.vendor.gtag",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/vendor/gtag.js",
+      "version": "1.0.0",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "plg_system_isiteanalytics.vendor.yandex",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/vendor/yandex.js",
+      "version": "1.0.0",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "plg_system_isiteanalytics.vendor.tiktok",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/vendor/tiktok.js",
+      "version": "1.0.0",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "plg_system_isiteanalytics.core",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/core.js",
+      "version": "1.0.0",
+      "dependencies": [
+        "plg_system_isiteanalytics.bootstrap",
+        "core"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "plg_system_isiteanalytics.dom",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/dom.js",
+      "version": "1.0.0",
+      "dependencies": [
+        "plg_system_isiteanalytics.core"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "plg_system_isiteanalytics.ga4",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/providers/ga4.js",
+      "version": "1.0.0",
+      "dependencies": [
+        "plg_system_isiteanalytics.core",
+        "plg_system_isiteanalytics.vendor.gtag"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "plg_system_isiteanalytics.yandex",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/providers/yandex.js",
+      "version": "1.0.0",
+      "dependencies": [
+        "plg_system_isiteanalytics.core",
+        "plg_system_isiteanalytics.vendor.yandex"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
+      "name": "plg_system_isiteanalytics.tiktok",
+      "type": "script",
+      "uri": "plg_system_isiteanalytics/providers/tiktok.js",
+      "version": "1.0.0",
+      "dependencies": [
+        "plg_system_isiteanalytics.core",
+        "plg_system_isiteanalytics.vendor.tiktok"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    }
+  ]
+}

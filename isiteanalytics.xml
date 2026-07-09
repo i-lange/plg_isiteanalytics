@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>PLG_SYSTEM_ISITEANALYTICS</name>
+    <author>Pavel Lange</author>
+    <creationDate>2026-07-07</creationDate>
+    <copyright>(C) 2026 Pavel Lange &lt;https://ilange.ru&gt;</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>pavel@ilange.ru</authorEmail>
+    <authorUrl>https://ilange.ru/en/contact</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_ISITEANALYTICS_XML_DESCRIPTION</description>
+    <namespace path="src">Joomla\Plugin\System\Isiteanalytics</namespace>
+    <files>
+        <folder plugin="isiteanalytics">services</folder>
+        <folder>src</folder>
+        <filename>README.md</filename>
+        <filename>AGENTS.md</filename>
+        <filename>PLAN.md</filename>
+        <filename>package.json</filename>
+        <filename>build.mjs</filename>
+        <filename>pack.mjs</filename>
+    </files>
+    <media destination="plg_system_isiteanalytics" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>js</folder>
+    </media>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_system_isiteanalytics.ini</language>
+        <language tag="en-GB">language/en-GB/plg_system_isiteanalytics.sys.ini</language>
+        <language tag="ru-RU">language/ru-RU/plg_system_isiteanalytics.ini</language>
+        <language tag="ru-RU">language/ru-RU/plg_system_isiteanalytics.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic" label="PLG_SYSTEM_ISITEANALYTICS_FIELDSET_BASIC_LABEL">
+                <field name="enabled_frontend"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_ENABLED_FRONTEND_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_ENABLED_FRONTEND_DESC"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="debug"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_DEBUG_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_DEBUG_DESC"
+                       layout="joomla.form.field.radio.switcher"
+                       default="0"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="currency"
+                       type="text"
+                       label="PLG_SYSTEM_ISITEANALYTICS_CURRENCY_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_CURRENCY_DESC"
+                       default="BYN"
+                       filter="cmd" />
+                <field name="write_client_ids"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_WRITE_CLIENT_IDS_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_WRITE_CLIENT_IDS_DESC"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="ga4" label="PLG_SYSTEM_ISITEANALYTICS_FIELDSET_GA4_LABEL">
+                <field name="ga4_enabled"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_GA4_ENABLED_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="0"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="ga4_measurement_id"
+                       type="text"
+                       label="PLG_SYSTEM_ISITEANALYTICS_GA4_MEASUREMENT_ID_LABEL"
+                       default=""
+                       showon="ga4_enabled:1"
+                       filter="string" />
+                <field name="ga4_vendor_asset"
+                       type="text"
+                       label="PLG_SYSTEM_ISITEANALYTICS_GA4_VENDOR_ASSET_LABEL"
+                       default="plg_system_isiteanalytics.vendor.gtag"
+                       showon="ga4_enabled:1"
+                       filter="string" />
+                <field name="ga4_debug_mode"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_GA4_DEBUG_MODE_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_GA4_DEBUG_MODE_DESC"
+                       layout="joomla.form.field.radio.switcher"
+                       default="0"
+                       showon="ga4_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="ga4_ecommerce"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_ECOMMERCE_EVENTS_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       showon="ga4_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="ga4_custom_events"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_CUSTOM_EVENTS_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       showon="ga4_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="yandex" label="PLG_SYSTEM_ISITEANALYTICS_FIELDSET_YANDEX_LABEL">
+                <field name="yandex_enabled"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_YANDEX_ENABLED_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="0"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="yandex_counter_id"
+                       type="text"
+                       label="PLG_SYSTEM_ISITEANALYTICS_YANDEX_COUNTER_ID_LABEL"
+                       default=""
+                       showon="yandex_enabled:1"
+                       filter="string" />
+                <field name="yandex_vendor_asset"
+                       type="text"
+                       label="PLG_SYSTEM_ISITEANALYTICS_YANDEX_VENDOR_ASSET_LABEL"
+                       default="plg_system_isiteanalytics.vendor.yandex"
+                       showon="yandex_enabled:1"
+                       filter="string" />
+                <field name="yandex_clickmap"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_YANDEX_CLICKMAP_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       showon="yandex_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="yandex_track_links"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_YANDEX_TRACK_LINKS_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       showon="yandex_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="yandex_accurate_track_bounce"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_YANDEX_ACCURATE_TRACK_BOUNCE_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       showon="yandex_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="yandex_data_layer"
+                       type="text"
+                       label="PLG_SYSTEM_ISITEANALYTICS_YANDEX_DATA_LAYER_LABEL"
+                       default="dataLayer"
+                       showon="yandex_enabled:1"
+                       filter="cmd" />
+                <field name="yandex_goals"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_YANDEX_GOALS_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       showon="yandex_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="yandex_ecommerce"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_ECOMMERCE_EVENTS_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       showon="yandex_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="tiktok" label="PLG_SYSTEM_ISITEANALYTICS_FIELDSET_TIKTOK_LABEL">
+                <field name="tiktok_enabled"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_TIKTOK_ENABLED_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="0"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="tiktok_pixel_id"
+                       type="text"
+                       label="PLG_SYSTEM_ISITEANALYTICS_TIKTOK_PIXEL_ID_LABEL"
+                       default=""
+                       showon="tiktok_enabled:1"
+                       filter="string" />
+                <field name="tiktok_vendor_asset"
+                       type="text"
+                       label="PLG_SYSTEM_ISITEANALYTICS_TIKTOK_VENDOR_ASSET_LABEL"
+                       default="plg_system_isiteanalytics.vendor.tiktok"
+                       showon="tiktok_enabled:1"
+                       filter="string" />
+                <field name="tiktok_standard_events"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_TIKTOK_STANDARD_EVENTS_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       showon="tiktok_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="tiktok_custom_events"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_CUSTOM_EVENTS_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       showon="tiktok_enabled:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="events" label="PLG_SYSTEM_ISITEANALYTICS_FIELDSET_EVENTS_LABEL">
+                <field name="track_contact_links"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_TRACK_CONTACT_LINKS_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="track_lists"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_TRACK_LISTS_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="track_ecommerce"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_TRACK_ECOMMERCE_LABEL"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
