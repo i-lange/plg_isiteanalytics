@@ -41,6 +41,8 @@ await createZip(archives.task, [
 fs.copyFileSync(archives.system, path.join(packageConstituentsDir, path.basename(archives.system)))
 fs.copyFileSync(archives.task, path.join(packageConstituentsDir, path.basename(archives.task)))
 
+verifyPackageManifest()
+
 await createZip(archives.package, [
   { type: 'file', source: 'pkg_isiteanalytics.xml', target: 'pkg_isiteanalytics.xml' },
   { type: 'file', source: 'pkg_script.php', target: 'pkg_script.php' },
@@ -147,5 +149,18 @@ async function listZipEntries(zipPath) {
 function assertExists(source) {
   if (!fs.existsSync(source)) {
     throw new Error(`Required package source is missing: ${source}`)
+  }
+}
+
+function verifyPackageManifest() {
+  const manifest = fs.readFileSync('pkg_isiteanalytics.xml', 'utf8')
+  const requiredFiles = [
+    path.basename(archives.system),
+    path.basename(archives.task),
+  ]
+  const missing = requiredFiles.filter((file) => !manifest.includes(file))
+
+  if (missing.length > 0) {
+    throw new Error(`Package manifest does not reference built child archives: ${missing.join(', ')}`)
   }
 }

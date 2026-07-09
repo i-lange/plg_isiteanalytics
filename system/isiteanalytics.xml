@@ -7,7 +7,7 @@
     <license>GNU General Public License version 2 or later</license>
     <authorEmail>pavel@ilange.ru</authorEmail>
     <authorUrl>https://ilange.ru/en/contact</authorUrl>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <description>PLG_SYSTEM_ISITEANALYTICS_XML_DESCRIPTION</description>
     <namespace path="src">Joomla\Plugin\System\Isiteanalytics</namespace>
     <files>
@@ -64,6 +64,51 @@
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>
                 </field>
+                <field name="capture_utm"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_CAPTURE_UTM_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_CAPTURE_UTM_DESC"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="utm_session_key"
+                       type="text"
+                       label="PLG_SYSTEM_ISITEANALYTICS_UTM_SESSION_KEY_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_UTM_SESSION_KEY_DESC"
+                       default="UTM"
+                       showon="capture_utm:1"
+                       filter="cmd" />
+                <field name="utm_allowed_params"
+                       type="textarea"
+                       label="PLG_SYSTEM_ISITEANALYTICS_UTM_ALLOWED_PARAMS_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_UTM_ALLOWED_PARAMS_DESC"
+                       default="utm_source,utm_medium,utm_campaign,utm_content,utm_term,utm_id"
+                       rows="3"
+                       showon="capture_utm:1"
+                       filter="string" />
+                <field name="utm_capture_click_ids"
+                       type="radio"
+                       label="PLG_SYSTEM_ISITEANALYTICS_UTM_CAPTURE_CLICK_IDS_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_UTM_CAPTURE_CLICK_IDS_DESC"
+                       layout="joomla.form.field.radio.switcher"
+                       default="0"
+                       showon="capture_utm:1"
+                       filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="utm_max_value_length"
+                       type="number"
+                       label="PLG_SYSTEM_ISITEANALYTICS_UTM_MAX_VALUE_LENGTH_LABEL"
+                       description="PLG_SYSTEM_ISITEANALYTICS_UTM_MAX_VALUE_LENGTH_DESC"
+                       default="255"
+                       min="1"
+                       max="2048"
+                       showon="capture_utm:1"
+                       filter="integer" />
             </fieldset>
             <fieldset name="ga4" label="PLG_SYSTEM_ISITEANALYTICS_FIELDSET_GA4_LABEL">
                 <field name="ga4_enabled"

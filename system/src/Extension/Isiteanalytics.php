@@ -12,9 +12,11 @@ namespace Joomla\Plugin\System\Isiteanalytics\Extension;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Document\HtmlDocument;
+use Joomla\CMS\Event\Application\AfterInitialiseEvent;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\WebAsset\WebAssetManager;
 use Joomla\Event\SubscriberInterface;
+use Joomla\Plugin\System\Isiteanalytics\Service\UtmSessionRecorder;
 
 final class Isiteanalytics extends CMSPlugin implements SubscriberInterface
 {
@@ -33,8 +35,17 @@ final class Isiteanalytics extends CMSPlugin implements SubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
+            'onAfterInitialise'    => 'onAfterInitialise',
             'onBeforeCompileHead' => 'onBeforeCompileHead',
         ];
+    }
+
+    /**
+     * Запоминает первые UTM-метки текущей сессии до рендера форм.
+     */
+    public function onAfterInitialise(AfterInitialiseEvent $event): void
+    {
+        (new UtmSessionRecorder())->record($event->getApplication(), $this->params);
     }
 
     /**

@@ -7,7 +7,7 @@
     <license>GNU General Public License version 2 or later</license>
     <authorEmail>pavel@ilange.ru</authorEmail>
     <authorUrl>https://ilange.ru/en/contact</authorUrl>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <description>PLG_TASK_ISITEANALYTICS_XML_DESCRIPTION</description>
     <namespace path="src">Joomla\Plugin\Task\Isiteanalytics</namespace>
     <files>

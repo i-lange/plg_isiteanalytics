@@ -40,7 +40,7 @@ final class Pkg_IsiteanalyticsInstallerScript extends InstallerScript
 
     protected $minimumJoomla = '6.0';
 
-    protected $minimumPhp = '8.2';
+    protected $minimumPhp = '8.3';
 
     public function preflight($type, $parent): bool
     {
