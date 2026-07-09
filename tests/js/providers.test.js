@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import { createAnalytics } from '../../media/js/core.js'
-import { createGa4Provider } from '../../media/js/providers/ga4.js'
-import { createTikTokProvider } from '../../media/js/providers/tiktok.js'
-import { createYandexProvider } from '../../media/js/providers/yandex.js'
+import { createAnalytics } from '../../system/media/js/core.js'
+import { createGa4Provider } from '../../system/media/js/providers/ga4.js'
+import { createTikTokProvider } from '../../system/media/js/providers/tiktok.js'
+import { createYandexProvider } from '../../system/media/js/providers/yandex.js'
 
 describe('provider mappings', () => {
   beforeEach(() => {

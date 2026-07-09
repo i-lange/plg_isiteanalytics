@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest'
 import yauzl from 'yauzl'
 
 const root = path.resolve(import.meta.dirname, '../..')
+const zipMediaJsDir = ['media', 'js'].join('/')
 
 function read(file) {
   return fs.readFileSync(path.join(root, file), 'utf8')
@@ -11,7 +12,7 @@ function read(file) {
 
 describe('extension contracts', () => {
   test('manifest declares system plugin, namespace, media and language files', () => {
-    const xml = read('isiteanalytics.xml')
+    const xml = read('system/isiteanalytics.xml')
 
     expect(xml).toContain('<extension type="plugin" group="system" method="upgrade">')
     expect(xml).toContain('<namespace path="src">Joomla\\Plugin\\System\\Isiteanalytics</namespace>')
@@ -21,7 +22,7 @@ describe('extension contracts', () => {
   })
 
   test('asset manifest contains required assets without external script urls', () => {
-    const asset = JSON.parse(read('media/joomla.asset.json'))
+    const asset = JSON.parse(read('system/media/joomla.asset.json'))
     const names = asset.assets.map((item) => item.name)
 
     expect(names).toEqual(expect.arrayContaining([
@@ -42,7 +43,7 @@ describe('extension contracts', () => {
   })
 
   test('plugin loads its web asset registry before using scripts', () => {
-    const php = read('src/Extension/Isiteanalytics.php')
+    const php = read('system/src/Extension/Isiteanalytics.php')
 
     expect(php).toContain("addExtensionRegistryFile('plg_system_isiteanalytics')")
     expect(php.indexOf("addExtensionRegistryFile('plg_system_isiteanalytics')"))
@@ -53,15 +54,15 @@ describe('extension contracts', () => {
 
   test('source analytics scripts do not inject external script src', () => {
     const files = [
-      'media/js/bootstrap.js',
-      'media/js/core.js',
-      'media/js/dom.js',
-      'media/js/providers/ga4.js',
-      'media/js/providers/yandex.js',
-      'media/js/providers/tiktok.js',
-      'media/js/vendor/gtag.js',
-      'media/js/vendor/yandex.js',
-      'media/js/vendor/tiktok.js',
+      'system/media/js/bootstrap.js',
+      'system/media/js/core.js',
+      'system/media/js/dom.js',
+      'system/media/js/providers/ga4.js',
+      'system/media/js/providers/yandex.js',
+      'system/media/js/providers/tiktok.js',
+      'system/media/js/vendor/gtag.js',
+      'system/media/js/vendor/yandex.js',
+      'system/media/js/vendor/tiktok.js',
     ]
 
     files.forEach((file) => {
@@ -71,7 +72,7 @@ describe('extension contracts', () => {
   })
 
   test('package archive contains installable plugin files when built', async () => {
-    const archivePath = path.join(root, 'build/plg_system_isiteanalytics-1.0.0.zip')
+    const archivePath = path.join(root, 'build/constituents/plg_system_isiteanalytics-1.0.0.zip')
 
     if (!fs.existsSync(archivePath)) {
       return
@@ -100,8 +101,8 @@ describe('extension contracts', () => {
       'services/provider.php',
       'src/Extension/Isiteanalytics.php',
       'media/joomla.asset.json',
-      'media/js/bootstrap.js',
-      'media/js/providers/ga4.min.js',
+      `${zipMediaJsDir}/bootstrap.js`,
+      `${zipMediaJsDir}/providers/ga4.min.js`,
       'language/ru-RU/plg_system_isiteanalytics.ini',
     ]))
   })

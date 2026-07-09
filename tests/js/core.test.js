@@ -4,7 +4,7 @@ import {
   initIsiteAnalytics,
   normalizeEcommercePayload,
   normalizeItem,
-} from '../../media/js/core.js'
+} from '../../system/media/js/core.js'
 
 describe('core event normalization', () => {
   beforeEach(() => {

@@ -17,7 +17,7 @@ const JS_ENTRY_FILES = [
 ]
 
 function getJsEntries(): Record<string, string> {
-  const jsDir = path.resolve(__dirname, 'media/js')
+  const jsDir = path.resolve(__dirname, 'system/media/js')
   const entries: Record<string, string> = {}
 
   for (const file of JS_ENTRY_FILES) {
@@ -38,7 +38,7 @@ export default defineConfig({
   publicDir: false,
 
   build: {
-    outDir: path.resolve(__dirname, 'media/js'),
+    outDir: path.resolve(__dirname, 'system/media/js'),
     assetsDir: '.',
     emptyOutDir: false,
     sourcemap: false,

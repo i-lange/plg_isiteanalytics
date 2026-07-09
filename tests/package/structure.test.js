@@ -9,7 +9,9 @@ describe('package structure', () => {
     for (const file of [
       'pkg_isiteanalytics.xml',
       'pkg_script.php',
-      'isiteanalytics.xml',
+      'system/isiteanalytics.xml',
+      'system/services/provider.php',
+      'system/src/Extension/Isiteanalytics.php',
       'task/isiteanalytics.xml',
       'task/services/provider.php',
       'task/src/Extension/Isiteanalytics.php',

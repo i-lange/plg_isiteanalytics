@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import { initDomTracking, matchTrackedLink } from '../../media/js/dom.js'
+import { initDomTracking, matchTrackedLink } from '../../system/media/js/dom.js'
 
 describe('DOM contact tracking', () => {
   beforeEach(() => {

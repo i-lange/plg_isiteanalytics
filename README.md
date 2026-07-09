@@ -17,6 +17,13 @@ pnpm zip
 build/pkg_isiteanalytics-1.0.0.zip
 ```
 
+## Структура проекта
+
+- `system/` содержит исходники `plg_system_isiteanalytics`.
+- `task/` содержит исходники `plg_task_isiteanalytics`.
+- `language/` в корне содержит только языковые файлы package.
+- `pkg_isiteanalytics.xml`, `pkg_script.php` и `pack.mjs` собирают оба child-плагина в один package zip.
+
 ## Провайдеры
 
 - GA4 через локальный `gtag.js`.

@@ -10,6 +10,7 @@ const outputDir = 'build'
 const constituentsDir = path.join(outputDir, 'constituents')
 const packageWorkDir = path.join(outputDir, 'pkg_isiteanalytics')
 const packageConstituentsDir = path.join(packageWorkDir, 'constituents')
+const zipMediaJsDir = ['media', 'js'].join('/')
 
 const archives = {
   system: path.join(constituentsDir, `plg_system_isiteanalytics-${pkg.version}.zip`),
@@ -22,11 +23,11 @@ fs.mkdirSync(constituentsDir, { recursive: true })
 fs.mkdirSync(packageConstituentsDir, { recursive: true })
 
 await createZip(archives.system, [
-  { type: 'directory', source: 'language', target: 'language', filter: (entry) => entry.includes('plg_system_isiteanalytics') },
-  { type: 'directory', source: 'media', target: 'media' },
-  { type: 'directory', source: 'services', target: 'services' },
-  { type: 'directory', source: 'src', target: 'src' },
-  { type: 'file', source: 'isiteanalytics.xml', target: 'isiteanalytics.xml' },
+  { type: 'directory', source: 'system/language', target: 'language' },
+  { type: 'directory', source: 'system/media', target: 'media' },
+  { type: 'directory', source: 'system/services', target: 'services' },
+  { type: 'directory', source: 'system/src', target: 'src' },
+  { type: 'file', source: 'system/isiteanalytics.xml', target: 'isiteanalytics.xml' },
   { type: 'file', source: 'README.md', target: 'README.md' },
 ])
 
@@ -52,9 +53,9 @@ await verifyZip(archives.system, [
   'services/provider.php',
   'src/Extension/Isiteanalytics.php',
   'media/joomla.asset.json',
-  'media/js/vendor/gtag.js',
-  'media/js/providers/ga4.min.js',
-  'media/js/providers/ga4.min.js.gz',
+  `${zipMediaJsDir}/vendor/gtag.js`,
+  `${zipMediaJsDir}/providers/ga4.min.js`,
+  `${zipMediaJsDir}/providers/ga4.min.js.gz`,
   'language/en-GB/plg_system_isiteanalytics.ini',
   'language/ru-RU/plg_system_isiteanalytics.ini',
 ])
